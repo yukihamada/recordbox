@@ -243,17 +243,18 @@ pub const DIM2: Tc = tc(0xAAAAAA, 0x9B9B9B);
 pub const TEXT: Tc = tc(0xF0F0F0, 0x000000);
 /// Text and glyphs: 0x0300000B (404 users) D #FFFFFF L #000000.
 pub const WHITE: Tc = tc(0xFFFFFF, 0x000000);
-/// White that stays white (on the accent blue, on coloured pads): 0x03000064 D/L #FFFFFF.
+/// White that stays white (on the accent, on coloured pads): 0x03000064 D/L #FFFFFF.
 pub const ON_ACCENT: Tc = fixed(0xFFFFFF);
-/// The accent blue (0x03000015, 0x03000023, …: the same in both).
-pub const BLUE: Tc = fixed(0x1473EB);
+/// The accent: SOLUNA's orange (#ff8a2a), the brand's primary action colour. Same in both
+/// appearances, as the rekordbox blue it replaces was.
+pub const BLUE: Tc = fixed(0xFF8A2A);
 pub const BEAT_BLUE: Tc = fixed(0x007DE1);
-pub const SELECT: Tc = fixed(0x294C6A);
-/// Selected row in rekordbox's browser (tree and track list), sampled from the references.
-/// Not themed: `ListViewer::paintRowBackground` fills selected rows with fixed constants.
-pub const ROW_SEL: Tc = fixed(0x294C6A);
-/// Lit source tile / "Tree View" button in the browser.
-pub const TILE_ON: Tc = fixed(0x1473EB);
+pub const SELECT: Tc = fixed(0x7A3A10);
+/// Selected row in the browser (tree and track list). Dark amber so white text stays legible;
+/// SOLUNA's accent, deepened for a filled row.
+pub const ROW_SEL: Tc = fixed(0x7A3A10);
+/// Lit source tile / "Tree View" button in the browser: SOLUNA orange.
+pub const TILE_ON: Tc = fixed(0xFF8A2A);
 /// Behind the waveforms: black in both appearances (`PlayerWaveView::paint` 0x100c8f978 fills
 /// `Colour(0, 0, 0)`; EXPORT's `PlayerPanelL::paint` 0x102282eb4 fills the waveform rectangle
 /// with `Colours::black`, the rest of the player is 0x03000008).
@@ -434,7 +435,7 @@ mod tests {
     #[test]
     fn dark_values_are_the_old_constants() {
         // The Dark side of every themed constant is the colour recordbox drew before.
-        for (t, v) in [(BG, 0x000000), (BG1, 0x0F0F0F), (BG2, 0x1E1E1E), (BTN, 0x282828), (SCROLL, 0x323232), (OFF, 0x646464), (DIM, 0x969696), (DIM2, 0xAAAAAA), (TEXT, 0xF0F0F0), (WHITE, 0xFFFFFF), (BLUE, 0x1473EB), (ROW_SEL, 0x294C6A), (TREE_ICON, 0xA0A0A0), (HEADER, 0x0F0F0F)] {
+        for (t, v) in [(BG, 0x000000), (BG1, 0x0F0F0F), (BG2, 0x1E1E1E), (BTN, 0x282828), (SCROLL, 0x323232), (OFF, 0x646464), (DIM, 0x969696), (DIM2, 0xAAAAAA), (TEXT, 0xF0F0F0), (WHITE, 0xFFFFFF), (BLUE, 0xFF8A2A), (ROW_SEL, 0x7A3A10), (TREE_ICON, 0xA0A0A0), (HEADER, 0x0F0F0F)] {
             assert_eq!(t.0, hex(v));
         }
         assert_eq!(gr(0x3A3A3A).0, hex(0x3A3A3A));

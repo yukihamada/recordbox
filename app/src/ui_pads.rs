@@ -31,7 +31,7 @@ const PAD_BG: Tc = tc(0x0F0F0F, 0xFFFFFF);
 /// Pad text: 0x030000A4 (`HotCueComp::lookAndFeelChanged`) D #FFFFFF L #000000.
 const PAD_TEXT: Tc = tc(0xFFFFFF, 0x000000);
 const PAD_OFF: Tc = gr(0x323232);
-const PAD_LIT: Color32 = hex(0x1473EB);
+const PAD_LIT: Color32 = hex(0xFF8A2A);
 const BAR_TRACK: Tc = gr(0x323232);
 const BAR_THUMB: Tc = gr(0x555555);
 const PULL: Tc = gr(0x282828);

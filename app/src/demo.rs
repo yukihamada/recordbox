@@ -166,17 +166,36 @@ pub fn shot_extra_files() -> Vec<PathBuf> {
         .collect()
 }
 
+/// The four SOLUNA tracks bundled with the app (the owner's own house/EDM productions),
+/// written into the library on first start so a fresh install opens with real music.
+pub struct BundledDemo {
+    pub file: &'static str,
+    pub title: &'static str,
+    pub bpm: f64,
+}
+
+pub const BUNDLED: [BundledDemo; 4] = [
+    BundledDemo { file: "soluna-deep.mp3", title: "Nightfall", bpm: 122.0 },
+    BundledDemo { file: "soluna-peak.mp3", title: "Peak Hour", bpm: 126.0 },
+    BundledDemo { file: "soluna-tech.mp3", title: "Basement", bpm: 128.0 },
+    BundledDemo { file: "soluna-zoo.mp3", title: "Zoo", bpm: 124.0 },
+];
+
+const BUNDLED_BYTES: [&[u8]; 4] = [
+    include_bytes!("../assets/demo/soluna-deep.mp3"),
+    include_bytes!("../assets/demo/soluna-peak.mp3"),
+    include_bytes!("../assets/demo/soluna-tech.mp3"),
+    include_bytes!("../assets/demo/soluna-zoo.mp3"),
+];
+
 pub fn ensure_demo_files() -> Vec<PathBuf> {
     let dir = crate::db::data_dir().join("Demo Tracks");
     let _ = std::fs::create_dir_all(&dir);
     let mut out = vec![];
-    for d in DEMOS.iter() {
-        let p = dir.join(format!("{}.wav", d.name));
-        if !p.exists() {
-            let audio = synth(d, 44100);
-            if write_wav(&p, 44100, &audio).is_err() {
-                continue;
-            }
+    for (d, bytes) in BUNDLED.iter().zip(BUNDLED_BYTES.iter()) {
+        let p = dir.join(d.file);
+        if !p.exists() && std::fs::write(&p, bytes).is_err() {
+            continue;
         }
         out.push(p);
     }

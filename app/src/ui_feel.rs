@@ -38,11 +38,11 @@ pub const READOUT_TX: Tc = tc(0xFFFFFF, 0x000000);
 /// A track list row under the pointer (an overlay over the row's own colour).
 pub const ROW_HOVER: Tc = tc(0x232323, 0xE6E6E6);
 /// Drop-target wash (the outline is the accent blue).
-pub const DROP_WASH: Tc = tc(0x1473EB, 0x1473EB);
+pub const DROP_WASH: Tc = tc(0xFF8A2A, 0xFF8A2A);
 /// Shadow under a drag label.
 pub const SHADOW: Tc = tc(0x000000, 0x000000);
 /// Column resize / reorder guide.
-pub const GUIDE: Tc = tc(0x1473EB, 0x1473EB);
+pub const GUIDE: Tc = tc(0xFF8A2A, 0xFF8A2A);
 
 // ------------------------------------------------------------------ hover, press, release
 

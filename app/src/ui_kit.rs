@@ -19,7 +19,7 @@ pub const ROW_H: f32 = 19.0;
 pub const CTL: f32 = 0.85 * ROW_H;
 
 /// The blue of selected rows, tabs, switches and radio buttons.
-pub const PBLUE: Color32 = hex(0x1473EB);
+pub const PBLUE: Color32 = hex(0xFF8A2A);
 /// Separator lines inside cards, scroll bar.
 pub const SEP: Tc = gr(0x323232);
 /// Switch (off) and radio (off) grey, checkbox outline.

@@ -978,7 +978,7 @@ pub mod editor_geo {
     pub const FILL: u32 = 0x191919;
     pub const OUTLINE: u32 = 0x969696;
     pub const TEXT: u32 = 0xC8C8C8;
-    pub const ON: u32 = 0x1473EB;
+    pub const ON: u32 = 0xFF8A2A;
 }
 
 /// What a USER pad does, from its item.

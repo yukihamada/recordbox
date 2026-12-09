@@ -2360,6 +2360,10 @@ impl App {
                 t.artist = "SOLUNA".into();
                 t.album = "Demo Tracks".into();
                 t.genre = "Demo".into();
+                if let Some(b) = crate::demo::BUNDLED.get(i) {
+                    t.title = b.title.into();
+                    t.bpm = b.bpm;
+                }
                 if std::env::var("PREPDECK_SHOT_EXTRA").is_ok() && app.screenshot.is_some() {
                     const GENRES: [&str; 4] = ["Deep House", "Techno", "Tech House", "Breaks"];
                     t.genre = GENRES[i % 4].into();
