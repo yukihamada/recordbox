@@ -235,7 +235,7 @@ impl PendingFullscreen {
 }
 
 impl DetachedLibrary {
-    const TITLE: &'static str = "recordbox — Library";
+    const TITLE: &'static str = "SOLUNA — Library";
 
     fn id() -> egui::ViewportId {
         egui::ViewportId::from_hash_of("recordbox_library")
@@ -1417,7 +1417,7 @@ fn main() -> eframe::Result<()> {
     };
     let screenshot = args.iter().position(|a| a == "--screenshot").and_then(|i| args.get(i + 1).cloned());
     let shot_mode = screenshot.is_some();
-    let mut viewport = egui::ViewportBuilder::default().with_title("recordbox").with_inner_size([1512.0, 921.0]).with_min_inner_size(MAIN_MIN_SIZE);
+    let mut viewport = egui::ViewportBuilder::default().with_title("SOLUNA").with_inner_size([1512.0, 921.0]).with_min_inner_size(MAIN_MIN_SIZE);
     // The recordbox mark as the window and Dock icon.
     if let Some(icon) = brand::app_icon(brand::system_dark()) {
         viewport = viewport.with_icon(std::sync::Arc::new(icon));
@@ -1452,7 +1452,7 @@ fn main() -> eframe::Result<()> {
         options.run_and_return = false;
     }
     let t0 = std::time::Instant::now();
-    let result = eframe::run_native("recordbox", options, Box::new(move |cc| {
+    let result = eframe::run_native("SOLUNA", options, Box::new(move |cc| {
         #[cfg(target_os = "linux")]
         x11_fullscreen::install(cc);
         log_gl_driver(cc);

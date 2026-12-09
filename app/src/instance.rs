@@ -41,7 +41,7 @@ pub fn claim(data: &Path) -> Claim {
 pub fn tell_already_running() {
     let _ = rfd::MessageDialog::new()
         .set_level(rfd::MessageLevel::Info)
-        .set_title("recordbox")
+        .set_title("SOLUNA")
         .set_description("recordbox is already running with this library. Switch to its window, or quit it before starting another copy.")
         .set_buttons(rfd::MessageButtons::Ok)
         .show();

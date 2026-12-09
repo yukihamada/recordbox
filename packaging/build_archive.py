@@ -529,7 +529,7 @@ def build_archive(binary: Path, source_root: Path, output: Path, platform: str, 
         check_cuda_binary(binary, info.dependencies, platform)
         if platform == "windows" and consolidated(version):
             check_cuda_delay_load(run_tool("dumpbin", "/dependents", str(binary)))
-    label = f"Recordbox-{version}-{platform}-{architecture}"
+    label = f"SOLUNA-{version}-{platform}-{architecture}"
     if cuda12:
         label += "-cuda12"
     elif not consolidated(version):
@@ -539,7 +539,7 @@ def build_archive(binary: Path, source_root: Path, output: Path, platform: str, 
             label += "-directml"
         if asio:
             label += "-asio"
-    bundle_name = "Recordbox.app" if platform == "macos" else label
+    bundle_name = "SOLUNA.app" if platform == "macos" else label
     archive_name = label + (".tar.gz" if platform == "linux" else ".zip")
     output.mkdir(parents=True, exist_ok=True)
     for name in (bundle_name, archive_name, archive_name + ".sha256"):
@@ -553,12 +553,16 @@ def build_archive(binary: Path, source_root: Path, output: Path, platform: str, 
         write_file(bundle / executable, executable_bytes, 0o755)
         if platform == "macos":
             numeric_version = version.split("-", 1)[0].split("+", 1)[0]
-            plist = {"CFBundleName": "Recordbox", "CFBundleDisplayName": "Recordbox", "CFBundleIdentifier": "io.github.adamsardo.recordbox",
+            plist = {"CFBundleName": "SOLUNA", "CFBundleDisplayName": "SOLUNA", "CFBundleIdentifier": "io.soluna.recordbox",
                      "CFBundleExecutable": "recordbox", "CFBundlePackageType": "APPL", "CFBundleShortVersionString": numeric_version,
                      "CFBundleVersion": numeric_version, "LSMinimumSystemVersion": info.minimum_macos,
-                     "LSApplicationCategoryType": "public.app-category.music", "NSHighResolutionCapable": True}
+                     "LSApplicationCategoryType": "public.app-category.music", "NSHighResolutionCapable": True,
+                     "CFBundleIconFile": "soluna.icns"}
             write_file(bundle / "Contents/Info.plist", encode_macos_plist(plist))
             write_file(bundle / "Contents/PkgInfo", b"APPL????")
+            icon = source_root / "app/assets/brand/soluna.icns"
+            if icon.is_file():
+                write_file(resources / "soluna.icns", icon.read_bytes())
         if platform == "linux":
             write_file(bundle / "recordbox", linux_launcher(cuda12 and consolidated(version)), 0o755)
             (bundle / "lib").mkdir()

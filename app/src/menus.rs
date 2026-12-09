@@ -370,7 +370,7 @@ pub fn build() -> Option<Menu> {
     }
     let sep = PredefinedMenuItem::separator;
     let menu = Menu::new();
-    let app_menu = Submenu::new("recordbox", true);
+    let app_menu = Submenu::new("SOLUNA", true);
     app_menu
         .append_items(&[it(&h, "about"), &sep(), it(&h, "prefs"), &sep(), &PredefinedMenuItem::hide(None), &PredefinedMenuItem::hide_others(None), &PredefinedMenuItem::show_all(None), &sep(), &PredefinedMenuItem::quit(None)])
         .ok()?;

@@ -5,16 +5,16 @@ use eframe::egui;
 use egui::{Color32, Rect, Ui};
 
 /// Mark and wordmark, `fill="currentColor"`: the colour is set when drawing.
-pub const LOGO_SVG: &str = include_str!("../assets/brand/recordbox-logo.svg");
+pub const LOGO_SVG: &str = include_str!("../assets/brand/soluna-logo.svg");
 /// The app icon (a record split along its middle on a rounded tile), small-size drawing:
 /// the mark of the logo, the manual's page icon.
-pub const MARK_SVG: &str = include_str!("../assets/brand/recordbox-icon.svg");
+pub const MARK_SVG: &str = include_str!("../assets/brand/soluna-icon.svg");
 /// The app icon as pictures, for the window and the Dock: the regular one and the one for
 /// the system's dark appearance.
-const ICON_PNG: &[u8] = include_bytes!("../assets/brand/recordbox-icon-512.png");
-const ICON_DARK_PNG: &[u8] = include_bytes!("../assets/brand/recordbox-icon-dark-512.png");
-/// Width / height of the logo's view box (616 x 83 units).
-pub const LOGO_ASPECT: f32 = 616.0 / 83.0;
+const ICON_PNG: &[u8] = include_bytes!("../assets/brand/soluna-icon-512.png");
+const ICON_DARK_PNG: &[u8] = include_bytes!("../assets/brand/soluna-icon-dark-512.png");
+/// Width / height of the logo's view box (469.6 x 83 units).
+pub const LOGO_ASPECT: f32 = 469.6 / 83.0;
 
 /// The logo as one SVG: the wordmark in `col`, and the app icon where the mark stands (a
 /// 75-unit square at 21, 283.8 of the logo's view box).
@@ -61,14 +61,14 @@ mod tests {
     #[test]
     fn logo_and_icon_render() {
         let svg = super::logo_svg("#FFFFFF");
-        let img = egui_extras::image::load_svg_bytes_with_size(svg.as_bytes(), Some(egui::SizeHint::Size(616, 83))).unwrap();
-        assert_eq!(img.size, [616, 83]);
-        let at = |x: usize, y: usize| img.pixels[y * 616 + x];
+        let img = egui_extras::image::load_svg_bytes_with_size(svg.as_bytes(), Some(egui::SizeHint::Size(470, 83))).unwrap();
+        assert_eq!(img.size, [470, 83]);
+        let at = |x: usize, y: usize| img.pixels[y * 470 + x];
         // The icon's tile is drawn where the mark stands, in its own colour (not the wordmark's).
         let tile = at(30 - 19, 300 - 278);
         assert!(tile.a() > 200 && !(tile.r() > 250 && tile.g() > 250 && tile.b() > 250), "tile {tile:?}");
-        // Letters drawn in the asked colour ("d" stem near unit 434).
-        assert!((0..83).any(|y| at(434 - 19, y).a() > 200 && at(434 - 19, y).r() > 200));
+        // The SOLUNA wordmark is drawn in the asked colour to the right of the mark.
+        assert!((90..470).any(|x| (0..83).any(|y| at(x, y).a() > 200 && at(x, y).r() > 200)));
         for dark in [false, true] {
             let m = super::app_icon(dark).unwrap();
             assert_eq!((m.width, m.height), (512, 512));
