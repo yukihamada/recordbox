@@ -1,9 +1,9 @@
-//! recordbox's own feel layer (rekordbox has none of this): how controls answer the pointer
+//! SOLUNA's own feel layer (rekordbox has none of this): how controls answer the pointer
 //! and how the picture moves between states. Everything here is presentation on top of state
 //! that changes exactly when it did before: a click still acts on its own frame, a drag still
 //! sets the value it always set; only what is drawn eases (`motion.rs`).
 //!
-//! With Preferences > Advanced > Others > recordbox > Interface motion set to Off, every helper
+//! With Preferences > Advanced > Others > SOLUNA > Interface motion set to Off, every helper
 //! here returns what the call site drew before, so the app looks and behaves as it did.
 //!
 //! - Hover, press and release faces (`hl`, `face`, `hover`, `press`), switch / radio / check
@@ -359,7 +359,7 @@ pub fn db(v: f32) -> String {
 // ------------------------------------------------------------------ lists
 
 /// A list row's background: the selection colour fades in and out, and the row under the
-/// pointer gets a soft lift (recordbox's own; rekordbox's list has no hover). Returns the
+/// pointer gets a soft lift (SOLUNA's own; rekordbox's list has no hover). Returns the
 /// colour the row is filled with; `base` is its colour unselected, `sel` selected.
 pub fn row_bg(ui: &Ui, key: Id, rect: Rect, selected: bool, base: Color32, sel: Color32) -> Color32 {
     if !motion::on() {
@@ -636,7 +636,7 @@ fn paint_veils(ctx: &egui::Context) {
     });
 }
 
-/// The areas recordbox watches for changes: modes, layouts, panels, Preferences pages.
+/// The areas SOLUNA watches for changes: modes, layouts, panels, Preferences pages.
 fn watch_app(app: &App, ctx: &egui::Context) {
     let screen = ctx.screen_rect();
     let bg = crate::theme::BG.c();
@@ -857,7 +857,7 @@ pub fn library_frame(app: &mut App, ctx: &egui::Context, draw: impl FnOnce(&mut 
 
 // ------------------------------------------------------------------ Preferences
 
-/// Preferences > Advanced > Others, under the "recordbox" heading: the interface motion level.
+/// Preferences > Advanced > Others, under the "SOLUNA" heading: the interface motion level.
 pub fn prefs_item(app: &mut App, ui: &mut Ui) {
     let cur = motion::setting();
     let mut pick = None;

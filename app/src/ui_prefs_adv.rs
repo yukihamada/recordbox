@@ -1,7 +1,7 @@
 //! Preferences > Advanced (Database, Browse, Recordings, Others), Extensions > STEMS and the
 //! DJ System items that were missing, laid out by rekordbox 7.2.19's own item bounds (tree
-//! items 166-217, 249-256). recordbox's own settings, which rekordbox has no place for, are
-//! at the end of Advanced > Others under a "recordbox" heading.
+//! items 166-217, 249-256). SOLUNA's own settings, which rekordbox has no place for, are
+//! at the end of Advanced > Others under a "SOLUNA" heading.
 
 use crate::app::*;
 use crate::prefs_rb::Mode;
@@ -16,7 +16,7 @@ fn stored(it: &mut Item, what: &str) {
     it.hint(format!("{what} {STORED}"));
 }
 
-const NO_STREAMING: &str = "recordbox has no streaming services.";
+const NO_STREAMING: &str = "SOLUNA has no streaming services.";
 const NO_FILE: &str = "(no recently selected files)";
 
 pub fn page_advanced(app: &mut App, ui: &mut Ui, tab: &str, mode: Mode) {
@@ -168,17 +168,17 @@ fn database(app: &mut App, ui: &mut Ui, mode: Mode) {
     if export {
         item(ui, "DetailAutoExport", 92.0, |it| {
             it.title_tip("Auto Export", "When a device is connected, the playlists exported to it before are exported again with their changes.");
-            it.hint("rekordbox acts on this after an import, for files inside folders linked to devices (`DatabaseMediator::executeImport` 0x101a0dba4); recordbox has no such links. recordbox keeps this setting; nothing acts on it yet.");
+            it.hint("rekordbox acts on this after an import, for files inside folders linked to devices (`DatabaseMediator::executeImport` 0x101a0dba4); SOLUNA has no such links. SOLUNA keeps this setting; nothing acts on it yet.");
             it.pill2(52.0, 56.0, &mut app.prefs.rb.auto_export, "Enable", "Disable");
         });
     }
     if mode != Mode::Lighting {
         let mut show = false;
         item(ui, "DetailDatabaseManagement", 132.0, |it| {
-            it.title_tip("Database management", "rekordbox can move its database to an external drive. recordbox keeps its library in its own folder on this computer.");
+            it.title_tip("Database management", "rekordbox can move its database to an external drive. SOLUNA keeps its library in its own folder on this computer.");
             it.sub(52.0, 56.0, "Select a drive");
             it.en = false;
-            it.hint("recordbox's library stays in its own folder on this computer.");
+            it.hint("SOLUNA's library stays in its own folder on this computer.");
             it.combo(88.0, 90.0, 360.0, "Macintosh HD", |_| {});
             it.button(458.0, 90.0, 150.0, 22.0, "Move Database");
             it.en = true;
@@ -225,7 +225,7 @@ fn browse(app: &mut App, ui: &mut Ui, mode: Mode) {
     let p = &mut app.prefs.rb;
     item(ui, "DetailDisplaySpeed", 92.0, |it| {
         it.title_tip("Display speed", "Playlists are kept ready so that they open quicker.");
-        it.hint("recordbox always keeps its lists ready, so this changes nothing (recordbox keeps the setting).");
+        it.hint("SOLUNA always keeps its lists ready, so this changes nothing (SOLUNA keeps the setting).");
         it.pill(52.0, 56.0, &mut p.cache_track_list, "Display playlists quicker.");
     });
     item(ui, "DetailContextMenu", 92.0, |it| {
@@ -235,7 +235,7 @@ fn browse(app: &mut App, ui: &mut Ui, mode: Mode) {
     });
     item(ui, "DetailTagList", 118.0, |it| {
         it.title("Tag List");
-        it.hint("A track loaded from the Tag List leaves it; all tracks leave it when recordbox quits. Both off by default.");
+        it.hint("A track loaded from the Tag List leaves it; all tracks leave it when SOLUNA quits. Both off by default.");
         // (Two check boxes of their own, as rekordbox's `DetailTagList` has them.)
         it.check(52.0, 56.0, &mut p.tag_list_on_load, "Delete a track from Tag List when the track is loaded.");
         it.check(52.0, 82.0, &mut p.tag_list_on_exit, "Delete all tracks from Tag List when exiting rekordbox.");
@@ -330,12 +330,12 @@ fn others(app: &mut App, ui: &mut Ui, mode: Mode) {
             }
         });
     }
-    // The services recordbox does not have, listed as rekordbox lists them, greyed.
+    // The services SOLUNA does not have, listed as rekordbox lists them, greyed.
     item(ui, "DetailTribeXR", 192.0, |it| {
         it.title("Tribe XR");
         it.sub(52.0, 56.0, "XML Auto Export");
         it.en = false;
-        it.hint("recordbox has no Tribe XR link.");
+        it.hint("SOLUNA has no Tribe XR link.");
         let mut off = false;
         it.pill2(88.0, 90.0, &mut off, "Enable", "Disable");
         it.en = true;
@@ -371,10 +371,10 @@ fn others(app: &mut App, ui: &mut Ui, mode: Mode) {
         });
     }
     item(ui, "DetailTrackInformation", 180.0, |it| {
-        it.title_tip("Track information", "rekordbox can make the tracks you play public on KUVO. recordbox publishes nothing.");
+        it.title_tip("Track information", "rekordbox can make the tracks you play public on KUVO. SOLUNA publishes nothing.");
         it.sub(52.0, 56.0, "Collective settings of all tracks");
         it.en = false;
-        it.hint("recordbox publishes nothing about your tracks.");
+        it.hint("SOLUNA publishes nothing about your tracks.");
         it.button(88.0, 90.0, 200.0, 22.0, "Public");
         it.button(296.0, 90.0, 200.0, 22.0, "Private");
         let mut off = false;
@@ -384,7 +384,7 @@ fn others(app: &mut App, ui: &mut Ui, mode: Mode) {
         it.title("Inflyte");
         it.sub(52.0, 56.0, "Location of Files");
         it.en = false;
-        it.hint("recordbox has no Inflyte link.");
+        it.hint("SOLUNA has no Inflyte link.");
         it.combo(88.0, 90.0, 410.0, NO_FILE, |_| {});
         it.button(508.0, 90.0, 100.0, 22.0, "Browse");
     });
@@ -398,13 +398,13 @@ fn others(app: &mut App, ui: &mut Ui, mode: Mode) {
     }
 }
 
-/// recordbox's own settings: what rekordbox has no setting for.
+/// SOLUNA's own settings: what rekordbox has no setting for.
 fn own(app: &mut App, ui: &mut Ui, dirty: &mut bool) {
-    heading(ui, "RecordboxText", "recordbox");
+    heading(ui, "RecordboxText", "SOLUNA");
     let mut act: Option<&'static str> = None;
     item(ui, "RecordboxLibrary", 196.0, |it| {
         it.title("Library");
-        it.hint("Startup import reads the AlphaTheta Rekordbox library into recordbox. To write back selected changes, review them in library sync and confirm the backup.");
+        it.hint("Startup import reads the AlphaTheta Rekordbox library into SOLUNA. To write back selected changes, review them in library sync and confirm the backup.");
         *dirty |= it.pill(52.0, 56.0, &mut app.prefs.import_rekordbox_at_startup, "Import the AlphaTheta Rekordbox library at startup");
         it.en = app.can_review_library_sync();
         if it.button(52.0, 88.0, 150.0, 22.0, "Review library sync…").clicked() {
@@ -422,7 +422,7 @@ fn own(app: &mut App, ui: &mut Ui, dirty: &mut bool) {
         }
         it.en = true;
         it.sep(126.0);
-        it.hint("Edits are saved in this active recordbox library. Library sync can write reviewed changes back to AlphaTheta Rekordbox.");
+        it.hint("Edits are saved in this active SOLUNA library. Library sync can write reviewed changes back to AlphaTheta Rekordbox.");
         it.field(52.0, 142.0, 446.0, app.db.active_library_path());
         if it.button(508.0, 142.0, 100.0, 22.0, "Show").clicked() {
             act = Some("library_folder");
@@ -490,7 +490,7 @@ pub fn dj_general_more(app: &mut App, ui: &mut Ui) {
     item(ui, "DJSystemImageOnJogDisplay", 259.0, |it| {
         it.title("Image On-Jog Display");
         it.sub(52.0, 56.0, "Image displayed on the CDJ/XDJ jog display");
-        stored(it, "recordbox writes each track's artwork for the jog display; a custom image is not written.");
+        stored(it, "SOLUNA writes each track's artwork for the jog display; a custom image is not written.");
         let mut art = !p.jog_custom_image;
         let mut custom = p.jog_custom_image;
         if it.pill(88.0, 90.0, &mut art, "Artwork") {
@@ -615,7 +615,7 @@ pub fn page_stems(app: &mut App, ui: &mut Ui) {
         it.title("Layout");
         it.sub(52.0, 56.0, "ACTIVE STEM/STEM ISO/STEM FX Layout");
         let p = &mut app.prefs.rb;
-        stored(it, "recordbox has one layout for the part buttons.");
+        stored(it, "SOLUNA has one layout for the part buttons.");
         if it.radio(88.0, 90.0, p.part_layout == 0, "Auto") {
             p.part_layout = 0;
         }
@@ -666,12 +666,12 @@ pub fn page_stems(app: &mut App, ui: &mut Ui) {
     });
     item(ui, "ExtensionMemory", 92.0, |it| {
         it.title_tip("Memory", "Lets the analysis use more memory.");
-        stored(it, "recordbox's separation sizes itself to this computer's memory.");
+        stored(it, "SOLUNA's separation sizes itself to this computer's memory.");
         it.pill(52.0, 56.0, &mut p.part_more_memory, "Increase the memory size of the analysis process");
     });
     item(ui, "ExtensionMultiThread", 92.0, |it| {
         it.title_tip("Multi-thread", "Runs the analysis on several processor cores.");
-        stored(it, "recordbox's separation runs on the GPU where there is one.");
+        stored(it, "SOLUNA's separation runs on the GPU where there is one.");
         it.pill(52.0, 56.0, &mut p.part_multithread, "Apply multi-thread to the analysis process");
     });
     item_bare(ui, "ExtensionEnableGrooveCircuit", 39.0, |it| {

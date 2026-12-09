@@ -2357,7 +2357,7 @@ impl App {
             }
             for (i, f) in files.iter().enumerate() {
                 let mut t = crate::importer::read_track(f);
-                t.artist = "recordbox".into();
+                t.artist = "SOLUNA".into();
                 t.album = "Demo Tracks".into();
                 t.genre = "Demo".into();
                 if std::env::var("PREPDECK_SHOT_EXTRA").is_ok() && app.screenshot.is_some() {
@@ -2812,7 +2812,7 @@ impl App {
         let tracks = match self.db.all_tracks() {
             Ok(tracks) => tracks,
             Err(error) => {
-                let path = self.db.conn.path().unwrap_or("the active recordbox library");
+                let path = self.db.conn.path().unwrap_or("the active SOLUNA library");
                 self.toast_err(format!("Could not read the track list from {path}. {error:#}"));
                 return false;
             }

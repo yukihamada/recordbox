@@ -11,11 +11,11 @@ fn esc(s: &str) -> String {
 /// (anchor, title, body as HTML).
 const CHAPTERS: [(&str, &str, &str); 15] = [
     ("start", "Getting started", r#"
-<p>recordbox is a local DJ library: it analyses your tracks, lets you prepare cues, loops, beat grids and playlists, and exports USB drives that Pioneer DJ / AlphaTheta players (CDJ, XDJ) read.</p>
+<p>SOLUNA is a local DJ library: it analyses your tracks, lets you prepare cues, loops, beat grids and playlists, and exports USB drives that Pioneer DJ / AlphaTheta players (CDJ, XDJ) read.</p>
 <ul>
 <li><b>Your music files are read-only during desktop sync.</b> Editing a track saves your work in Recordbox's library.</li>
-<li>The collection footer shows your active recordbox library. Use the lower-left arrows to <a href='#desktop-library-sync'>choose the direction of desktop library sync</a>.</li>
-<li>Choose <i>File &gt; Show Library Folder</i> to open the active recordbox data folder in your file manager.</li>
+<li>The collection footer shows your active SOLUNA library. Use the lower-left arrows to <a href='#desktop-library-sync'>choose the direction of desktop library sync</a>.</li>
+<li>Choose <i>File &gt; Show Library Folder</i> to open the active SOLUNA data folder in your file manager.</li>
 </ul>
 <h3>The window</h3>
 <p>Top: the player (waveforms, transport, cues, grid). Below: the browser with the Tree View on the left (Collection, Playlists, Related Tracks, Explorer, Devices, Histories) and the track list on the right. <i>View</i> switches between <b>1 Player</b>, <b>2 Players</b>, <b>Simple Player</b> and <b>Full Browser</b>.</p>
@@ -28,19 +28,19 @@ const CHAPTERS: [(&str, &str, &str); 15] = [
 <li><i>File &gt; Import &gt; Import Track</i> adds files; <i>Import Folder</i> adds a folder and everything inside it. You can also drag files or folders from Finder onto the track list or a playlist.</li>
 <li><i>File &gt; Import &gt; Import Playlist</i> reads an M3U/M3U8 playlist and creates a playlist with its tracks.</li>
 <li><i>File &gt; Import Collection from rekordbox xml…</i> reads a collection exported from rekordbox (tracks, cues, grids, playlists).</li>
-<li><i>File &gt; Review desktop library sync…</i> opens the direction chooser for the installed AlphaTheta library and the active recordbox library.</li>
+<li><i>File &gt; Review desktop library sync…</i> opens the direction chooser for the installed AlphaTheta library and the active SOLUNA library.</li>
 <li>The <b>Explorer</b> source browses folders on disk; tracks there can be loaded or imported.</li>
 </ul>
 <p>Supported files: MP3, AAC/M4A, WAV, AIFF, FLAC, ALAC. With <b>Auto Analysis</b> on (Track &gt; Auto Analysis, or Preferences &gt; Analysis) new tracks are analysed as they arrive.</p>
 <h3 id="desktop-library-sync">Desktop library sync</h3>
-<p>Open the arrows at the bottom left and check the two paths. <code>master.db</code> belongs to AlphaTheta Rekordbox. <code>library.db</code> is your active recordbox collection.</p>
+<p>Open the arrows at the bottom left and check the two paths. <code>master.db</code> belongs to AlphaTheta Rekordbox. <code>library.db</code> is your active SOLUNA collection.</p>
 <p>On Windows and macOS, import checks the Rekordbox Agent and desktop settings before standard library locations. In <b>Import</b>, review the source or use <b>Choose master.db…</b> for a moved library or local backup. Dropbox and Google Drive copies require a selection. Make the database, its write-ahead log and your music available offline first.</p>
-<p>Use <b>Map a music folder for this import</b> if the source lists music under an old drive or another computer’s user folder. Enter the original folder and choose its local counterpart with the same subfolders. Remapped tracks are available in recordbox for local use. If the result reports active records but zero accessible audio files, check this mapping and the music drive. A source with zero active tracks points to an empty collection or a different profile.</p>
-<p><b>Import · AlphaTheta Rekordbox → recordbox</b> imports from a private snapshot of the desktop database and its write-ahead log. The import can read analysis files, tags and artwork for local audio. Confirming imports metadata, cues, grids and My Tags into recordbox. The imported <b>rekordbox</b> playlist folder is rebuilt each time. Keep playlists you edit outside that folder.</p>
-<p><b>Write back · recordbox → AlphaTheta Rekordbox</b> opens the write-back pilot. Preview the changes, check the destination, select eligible edits and review them before applying. Quit AlphaTheta Rekordbox and its background agent before writing. The confirmed operation saves a verified recovery copy and applies the selected changes to the original desktop library. Start with a disposable AlphaTheta profile for the version you use.</p>
+<p>Use <b>Map a music folder for this import</b> if the source lists music under an old drive or another computer’s user folder. Enter the original folder and choose its local counterpart with the same subfolders. Remapped tracks are available in SOLUNA for local use. If the result reports active records but zero accessible audio files, check this mapping and the music drive. A source with zero active tracks points to an empty collection or a different profile.</p>
+<p><b>Import · AlphaTheta Rekordbox → SOLUNA</b> imports from a private snapshot of the desktop database and its write-ahead log. The import can read analysis files, tags and artwork for local audio. Confirming imports metadata, cues, grids and My Tags into SOLUNA. The imported <b>rekordbox</b> playlist folder is rebuilt each time. Keep playlists you edit outside that folder.</p>
+<p><b>Write back · SOLUNA → AlphaTheta Rekordbox</b> opens the write-back pilot. Preview the changes, check the destination, select eligible edits and review them before applying. Quit AlphaTheta Rekordbox and its background agent before writing. The confirmed operation saves a verified recovery copy and applies the selected changes to the original desktop library. Start with a disposable AlphaTheta profile for the version you use.</p>
 <p>For new cue points, cue timing edits and more complex tempo maps, use <i>File &gt; Export Collection in xml format</i> and review a manual XML import in a disposable AlphaTheta profile.</p>
-<p>In <i>Review desktop library sync</i>, enlarge the window or drag a change column’s edge to read full titles and status messages. Use the page-size selector for 20, 50 or 100 changes. Selections are kept when you change pages. The confirmation counts all selected eligible changes. Hide blocked rows to review eligible edits. A blocked analysis companion keeps its local grid in recordbox. Inspect the status before refreshing the preview.</p>
-<p><i>File &gt; Library &gt; Backup Library</i> saves your recordbox collection. To import from AlphaTheta Rekordbox at launch, enable <b>Import the installed AlphaTheta Rekordbox library at startup</b> in <i>Preferences &gt; Advanced &gt; Others</i>. Writing back always requires a manual review. Device Sync Manager can write playlists and media to a selected USB drive.</p>
+<p>In <i>Review desktop library sync</i>, enlarge the window or drag a change column’s edge to read full titles and status messages. Use the page-size selector for 20, 50 or 100 changes. Selections are kept when you change pages. The confirmation counts all selected eligible changes. Hide blocked rows to review eligible edits. A blocked analysis companion keeps its local grid in SOLUNA. Inspect the status before refreshing the preview.</p>
+<p><i>File &gt; Library &gt; Backup Library</i> saves your SOLUNA collection. To import from AlphaTheta Rekordbox at launch, enable <b>Import the installed AlphaTheta Rekordbox library at startup</b> in <i>Preferences &gt; Advanced &gt; Others</i>. Writing back always requires a manual review. Device Sync Manager can write playlists and media to a selected USB drive.</p>
 "#),
     ("analysis", "Track analysis", r#"
 <p>Analysis finds the BPM and beat grid, the key, the waveforms, the loudness (for Auto Gain), phrases and vocal positions.</p>
@@ -52,13 +52,13 @@ const CHAPTERS: [(&str, &str, &str); 15] = [
 <li><i>Track &gt; Stop Analyzing</i> empties the queue.</li>
 </ul>
 <p>Preferences &gt; Analysis sets the <b>Analysis Mode</b> (Normal for steady tempo, Dynamic for tempo that drifts), the <b>BPM Range</b>, and which items are analysed. <b>CUE Analysis</b> can place a memory cue on the first beat and hot cue A ("1.1Bars") on the first downbeat when a track is first analysed.</p>
-<p>To check where an imported MP3 cue lands against a drum hit, open <b>Preferences &gt; Analysis &gt; Track Analysis &gt; MP3 cue timing</b>. It shows which timing is active and how to audition the same cue in a separate collection. Starting recordbox normally returns to your usual collection.</p>
+<p>To check where an imported MP3 cue lands against a drum hit, open <b>Preferences &gt; Analysis &gt; Track Analysis &gt; MP3 cue timing</b>. It shows which timing is active and how to audition the same cue in a separate collection. Starting SOLUNA normally returns to your usual collection.</p>
 "#),
     ("browser", "The browser and track list", r#"
 <ul>
 <li>Click a column header to sort; right-click it to choose columns; drag the edges to resize. Playlists and the Collection keep separate column sets.</li>
 <li>The search field filters the list (the magnifier menu chooses which field is searched). <i>View &gt; Filter</i> opens the Track Filter: BPM range, key, rating, colour and My Tags.</li>
-<li>The <b>column browser</b> (Genre / Artist / Album) and the <b>Sub-Browser Window</b> (a second list under the main one) are switched in <i>View</i> and Preferences &gt; View &gt; recordbox.</li>
+<li>The <b>column browser</b> (Genre / Artist / Album) and the <b>Sub-Browser Window</b> (a second list under the main one) are switched in <i>View</i> and Preferences &gt; View &gt; SOLUNA.</li>
 <li>Right-click a track for its menu: load, analyse, add to playlist, colour, rating, My Tag, Property, Show in Finder, Remove from Collection.</li>
 <li><i>Track &gt; Property</i> edits a track's information. <i>Track &gt; Reload Tag</i> reads the tags from the file again.</li>
 <li>Removed tracks can be brought back for 30 days: <i>Track &gt; Restore Removed Tracks…</i></li>
@@ -86,7 +86,7 @@ const CHAPTERS: [(&str, &str, &str); 15] = [
 <h3>Related Tracks</h3>
 <p>Choose a source track and a collection or playlist. BPM range, harmonic key, genre and the other checked criteria filter the results. Registered matching pairs lead eligible tracks. Track Suggestion also ranks by waveform, credits, era and shared My Tags. Hover over a panel result to see which details contributed.</p>
 <p>Select up to 100 tracks and choose <i>Look up related track tags…</i>. Choose the OneTagger CLI and the catalog services to ask. MusicBrainz supplies recording genres, Apple iTunes (US or UK) supplies song genres, Deezer can supply release genres and label, and Discogs can supply release genres, styles and label. OneTagger CLI 2.6.0 also supports Beatport for track genre, subgenre and release label, Jamendo for independent tracks and their genres, and Spotify’s US catalog for recording and release identity. The service list checks local configuration. <i>Select all configured services</i> opts in to each available catalog. Expand <i>Set up additional catalog services</i> for credential names.</p>
-<p>Expand a track to see the actual Artist and Track Title. If a single field or filename contains both, review the proposed split or enter the full artist and mix title yourself. With OneTagger CLI 2.6.0 you can also read embedded tags, decode the whole audio file, or opt in to sending an acoustic fingerprint to Shazam. Review the recording and edition before using a candidate. Catalog providers receive the approved artist and full title. An exact identification is saved in the active recordbox library, even when a service has no extra tags.</p>
+<p>Expand a track to see the actual Artist and Track Title. If a single field or filename contains both, review the proposed split or enter the full artist and mix title yourself. With OneTagger CLI 2.6.0 you can also read embedded tags, decode the whole audio file, or opt in to sending an acoustic fingerprint to Shazam. Review the recording and edition before using a candidate. Catalog providers receive the approved artist and full title. An exact identification is saved in the active SOLUNA library, even when a service has no extra tags.</p>
 <p><i>Check saved beat grids</i> checks for readable anchors. Each track shows its saved BPM and key. <i>Also run local track analysis</i> queues the selected tracks using your analysis settings. A complete decode shows that the supported stream could be read. Listening and checking the grid against the beat are still the way to judge mix quality and alignment.</p>
 <p>Right-click an enriched track and open <i>Related track metadata sources</i> to inspect its sources. <i>View last lookup…</i> in Related Tracks criteria shows the last report. Required Genre and Label filters use your library fields. Verified artist credits on tracks missing an artist, and different recordings on the same catalog release, can improve the suggestion ranking. Hover a suggestion to see which evidence contributed.</p>
 "#),
@@ -96,7 +96,7 @@ const CHAPTERS: [(&str, &str, &str); 15] = [
 <li><b>Overview</b> (whole track) and <b>enlarged waveform</b>: click or drag to move; Zoom In / Zoom Out / Reset Zoom change the enlarged waveform's scale. Waveform colour (BLUE, RGB, 3Band) is in Preferences &gt; View &gt; Color, Full / Half Waveform in Preferences &gt; View &gt; Display Type.</li>
 <li><b>Play/Pause</b> and <b>Cue</b>: Cue while paused sets the cue point; holding it previews from the cue point.</li>
 <li><b>Search</b> buttons scan through the track while held; <b>Previous / Next Track</b> load the neighbouring row of the list.</li>
-<li><b>Quantize</b> snaps cues and loops to the beat grid (resolution in Preferences &gt; View &gt; recordbox).</li>
+<li><b>Quantize</b> snaps cues and loops to the beat grid (resolution in Preferences &gt; View &gt; SOLUNA).</li>
 <li><b>Beat Jump</b> moves by the chosen number of beats; with Shift, by one beat.</li>
 <li>The time display switches between elapsed and remaining.</li>
 <li><b>2 Players</b> shows two decks side by side; <b>Simple Player</b> is a compact strip.</li>
@@ -130,7 +130,7 @@ const CHAPTERS: [(&str, &str, &str); 15] = [
     ("stemexport", "Export vocals or an instrumental", r#"
 <p>Choose <b>Track → Export Stems → Vocals</b> or <b>Instrumental</b> for selected library tracks. You can also start an export from the deck’s STEMS strip. Instrumental subtracts the separated vocal from the original mix.</p>
 <p>The first export shows the destination and playlist option. Each finished file gets its own name. The new collection entry receives the source’s BPM, key, grid and cues. If the export began in a regular playlist you can place the new entry after the source. Choose the folder and format under <b>Preferences → Extensions → STEMS</b>.</p>
-<p>A completed separation for the selected model can be exported while another track plays. If an uncached track is already on a deck, export can request separation there under the usual hardware limits. For an uncached library track, load it on a free deck and choose <b>STEMS → Separate</b>. Choose WAV, FLAC or AIFF for lossless audio and sample-aligned cue timing. MP3 introduces codec delay, which recordbox measures with its current decoder when copying cue and grid times. Other players may interpret MP3 priming differently.</p>
+<p>A completed separation for the selected model can be exported while another track plays. If an uncached track is already on a deck, export can request separation there under the usual hardware limits. For an uncached library track, load it on a free deck and choose <b>STEMS → Separate</b>. Choose WAV, FLAC or AIFF for lossless audio and sample-aligned cue timing. MP3 introduces codec delay, which SOLUNA measures with its current decoder when copying cue and grid times. Other players may interpret MP3 priming differently.</p>
 "#),
     ("export", "Exporting to USB", r#"
 <ol>
@@ -139,12 +139,12 @@ const CHAPTERS: [(&str, &str, &str); 15] = [
 <li>Pick the device and the playlists, then Export. Progress is shown in the footer; it can be cancelled.</li>
 </ol>
 <p>A classic export writes music into <code>/Contents</code>, the catalogs <code>export.pdb</code> and <code>exportExt.pdb</code>, analysis files, artwork and player settings. Select the drive root that contains <code>PIONEER</code>. An interrupted export is rolled back or completed the next time the drive is seen.</p>
-<p>If the drive has both classic Device Library and OneLibrary, recordbox updates the classic catalog and protects existing audio, artwork, analysis files and player settings. Players that read OneLibrary continue to show that catalog's contents. For a closed OneLibrary export, right-click the drive and choose <b>Inspect OneLibrary playlists…</b> to read track order with the optional rbox reader. Use AlphaTheta Rekordbox to update the OneLibrary catalog.</p>
+<p>If the drive has both classic Device Library and OneLibrary, SOLUNA updates the classic catalog and protects existing audio, artwork, analysis files and player settings. Players that read OneLibrary continue to show that catalog's contents. For a closed OneLibrary export, right-click the drive and choose <b>Inspect OneLibrary playlists…</b> to read track order with the optional rbox reader. Use AlphaTheta Rekordbox to update the OneLibrary catalog.</p>
 <h3>On the device</h3>
 <ul>
 <li>Under Devices you can browse a drive's playlists and tracks, delete playlists from it, update its playlists from the library, and clean up files nothing refers to.</li>
 <li><b>Histories</b>: play histories the players saved are imported as playlists (Preferences &gt; DJ System &gt; Device).</li>
-<li>If cues were changed on the players, recordbox offers to take the changes back into the library the next time the drive is connected.</li>
+<li>If cues were changed on the players, SOLUNA offers to take the changes back into the library the next time the drive is connected.</li>
 </ul>
 <h3>What the players show</h3>
 <p>Preferences &gt; DJ System sets the waveform colour, current position and divisions (General), the browse categories and sort options (Category, Sort), and player settings such as Quantize, Auto Cue, Time Mode, Jog Mode and brightness (My Settings). A classic-only drive can receive those player settings. A drive with both catalogs keeps its existing player settings.</p>
@@ -159,11 +159,11 @@ const CHAPTERS: [(&str, &str, &str); 15] = [
 <p><i>File &gt; Library &gt; Restore Library</i> opens a backup file, checks it, and asks before replacing the present library. Before anything is replaced, the present library is copied into the <code>backups</code> folder of the library folder, so a restore can itself be undone. The app keeps running: the restored library is shown as soon as it is in place. Music files in the backup are put back only where the file is missing; a file that exists is never written over.</p>
 "#),
     ("prefs", "Preferences", r#"
-<p>Open with ⌘, (or recordbox &gt; Preferences…). The field above the categories searches all settings by name. <b>Reset to defaults</b> asks first, and keeps your keyboard shortcuts and column layout.</p>
+<p>Open with ⌘, (or SOLUNA &gt; Preferences…). The field above the categories searches all settings by name. <b>Reset to defaults</b> asks first, and keeps your keyboard shortcuts and column layout.</p>
 <ul>
-<li><b>View</b> — <i>Display Type</i>: tooltips, list font size and line space, key format (Classic / Alphanumeric). Full / Half Waveform, Beat Count Display. <i>Layout</i>: which sources the Media Browser shows, the playlist palette, cue markers on previews, the playlist search filter, All Tracks and track counts in the playlist tree, phrases and vocal positions on the full waveform. <i>Color</i>: waveform colour. <i>recordbox</i>: time mode, quantize resolution, the other source tiles, My Tag window, column browser, sub-browser.</li>
+<li><b>View</b> — <i>Display Type</i>: tooltips, list font size and line space, key format (Classic / Alphanumeric). Full / Half Waveform, Beat Count Display. <i>Layout</i>: which sources the Media Browser shows, the playlist palette, cue markers on previews, the playlist search filter, All Tracks and track counts in the playlist tree, phrases and vocal positions on the full waveform. <i>Color</i>: waveform colour. <i>SOLUNA</i>: time mode, quantize resolution, the other source tiles, My Tag window, column browser, sub-browser.</li>
 <li><b>Audio</b> — <i>Configuration</i>: output device, sample rate, buffer size, metronome click sound and volume, preview volume. <i>Input/Output</i>: output channels.</li>
-<li><b>Analysis</b> — <i>Track Analysis</i>: choose the Rekordbox-compatible estimator (default) or the earlier recordbox classic estimator. Normal follows a steady tempo and Dynamic follows tempo changes. Either estimator can refine beat timing from audio transients. Normal can additionally use a compatible installed model. The page also controls the BPM range, automatic analysis, and auto gain. These choices apply to new analysis jobs. To replace an existing unlocked grid, select BPM / Grid and choose Track &gt; Analyze Track. <i>CUE Analysis</i>: cues set automatically on first analysis.</li>
+<li><b>Analysis</b> — <i>Track Analysis</i>: choose the Rekordbox-compatible estimator (default) or the earlier SOLUNA classic estimator. Normal follows a steady tempo and Dynamic follows tempo changes. Either estimator can refine beat timing from audio transients. Normal can additionally use a compatible installed model. The page also controls the BPM range, automatic analysis, and auto gain. These choices apply to new analysis jobs. To replace an existing unlocked grid, select BPM / Grid and choose Track &gt; Analyze Track. <i>CUE Analysis</i>: cues set automatically on first analysis.</li>
 <li><b>DJ System</b> — everything written to USB drives: General, Category, Sort, Column, My Settings, Device, Others.</li>
 <li><b>Keyboard</b> — every shortcut, by category. Click one and press the new keys; Esc cancels. Profiles can be exported and imported.</li>
 <li><b>Advanced</b> — <i>Database</i>: where the library is, backup and restore. <i>Browse</i>: iTunes library file, rekordbox xml, My Tag in comments, Color comments (your names for the eight track colours), folders for Auto Relocate. <i>Others</i>: rekordbox library sync. <i>STEMS</i>: the STEMS function, 3 or 4 parts, sound quality or speed, resetting muted parts on load, the separation model.</li>
@@ -189,8 +189,8 @@ pub fn html(prefs: &Prefs) -> String {
     // The logo heads the page (it follows the text colour, light or dark), with the mark as the
     // page icon.
     s.push_str(&format!("</style><link rel=\"icon\" href=\"data:image/svg+xml;utf8,{}\"></head><body><main>", crate::brand::MARK_SVG.replace('"', "'").replace('#', "%23").replace('\n', "")));
-    s.push_str(&format!("<h1 class=\"logo\" aria-label=\"recordbox Manual\"><span style=\"display:block;width:280px;max-width:70vw\">{}</span><span style=\"font-size:21px;font-weight:600\">Manual</span></h1>", crate::brand::LOGO_SVG.replace("<svg ", "<svg style=\"width:100%;height:auto;color:var(--fg)\" ")));
-    s.push_str(&format!("<p class=\"dim\">Version {}. This page was written by recordbox on this computer; the keyboard shortcuts below are your current ones.</p><nav>", env!("CARGO_PKG_VERSION")));
+    s.push_str(&format!("<h1 class=\"logo\" aria-label=\"SOLUNA Manual\"><span style=\"display:block;width:280px;max-width:70vw\">{}</span><span style=\"font-size:21px;font-weight:600\">Manual</span></h1>", crate::brand::LOGO_SVG.replace("<svg ", "<svg style=\"width:100%;height:auto;color:var(--fg)\" ")));
+    s.push_str(&format!("<p class=\"dim\">Version {}. This page was written by SOLUNA on this computer; the keyboard shortcuts below are your current ones.</p><nav>", env!("CARGO_PKG_VERSION")));
     for (a, t, _) in CHAPTERS {
         s.push_str(&format!("<a href=\"#{a}\">{}</a>", esc(t)));
     }
@@ -199,7 +199,7 @@ pub fn html(prefs: &Prefs) -> String {
         s.push_str(&format!("<h2 id=\"{a}\">{}</h2>{body}", esc(t)));
         if a == "stems" {
             let folder = crate::db::data_dir_for_inspection().join("stems");
-            s.push_str(&format!("<p>recordbox STEMS cache on this computer<br><code>{}</code></p>", esc(&folder.to_string_lossy())));
+            s.push_str(&format!("<p>SOLUNA STEMS cache on this computer<br><code>{}</code></p>", esc(&folder.to_string_lossy())));
         }
     }
     s.push_str("<h2 id=\"keys\">Keyboard shortcuts</h2><p>Change them in Preferences &gt; Keyboard. Fixed menu shortcuts: ⌘N Create New Playlist, ⌘E Export to USB Device, ⌘I Property, ⌘F search, ⌘A select all, ⌘Z / ⇧⌘Z Undo / Redo.</p>");

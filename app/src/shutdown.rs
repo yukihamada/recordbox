@@ -21,7 +21,7 @@ pub(crate) fn active_library_write(app: &App) -> Option<&'static str> {
         .as_ref()
         .is_some_and(|job| job.restore)
     {
-        Some("Restoring the recordbox library")
+        Some("Restoring the SOLUNA library")
     } else {
         app.dialogs
             .library_sync_review

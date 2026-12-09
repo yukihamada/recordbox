@@ -592,7 +592,7 @@ fn dialogs(app: &mut App, ctx: &egui::Context) {
     }
     if let Some(id) = app.gc.confirm_delete {
         let mut done: Option<bool> = None;
-        kit::dialog(ctx, "recordbox").default_width(340.0).anchor(Align2::CENTER_CENTER, vec2(0.0, 0.0)).show(ctx, |ui| {
+        kit::dialog(ctx, "SOLUNA").default_width(340.0).anchor(Align2::CENTER_CENTER, vec2(0.0, 0.0)).show(ctx, |ui| {
             kit::apply_style(ui);
             kit::message(ui, "Are you sure you want to delete this item?");
             match kit::dialog_buttons(ui, &["OK", "Cancel"]) {

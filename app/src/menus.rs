@@ -991,7 +991,7 @@ pub fn handle(app: &mut App, id: &str) {
         "write_tags_auto" => {
             app.prefs.write_tags_to_files = !app.prefs.write_tags_to_files;
             app.save_prefs();
-            app.toast(if app.prefs.write_tags_to_files { "Tag edits are now also written to the audio files." } else { "Tag edits stay in the recordbox library." });
+            app.toast(if app.prefs.write_tags_to_files { "Tag edits are now also written to the audio files." } else { "Tag edits stay in the SOLUNA library." });
         }
         "show_finder" => {
             if let Some(t) = sel.first().and_then(|t| app.track(*t)) {

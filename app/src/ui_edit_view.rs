@@ -1330,7 +1330,7 @@ fn modals(app: &mut App, ctx: &egui::Context) {
     match keep.take().unwrap() {
         Modal::SavePrompt(what) => {
             let mut hit = None;
-            centre(kit::dialog(ctx, "recordbox")).show(ctx, |ui| {
+            centre(kit::dialog(ctx, "SOLUNA")).show(ctx, |ui| {
                 kit::apply_style(ui);
                 ui.set_min_width(340.0);
                 kit::message(ui, "Save changes made to the project?");
@@ -1369,7 +1369,7 @@ fn modals(app: &mut App, ctx: &egui::Context) {
         }
         Modal::ConfirmNewer(path, data) => {
             let mut hit = None;
-            centre(kit::dialog(ctx, "recordbox")).show(ctx, |ui| {
+            centre(kit::dialog(ctx, "SOLUNA")).show(ctx, |ui| {
                 kit::apply_style(ui);
                 ui.set_max_width(520.0);
                 kit::message(ui, "This project file may not operate correctly since its format had been updated.\nUse of the latest version of rekordbox is recommended.\nOpen the file?");
@@ -1383,7 +1383,7 @@ fn modals(app: &mut App, ctx: &egui::Context) {
         }
         Modal::RenderTip { save_as, then, mut dont_show } => {
             let mut hit = None;
-            centre(kit::dialog(ctx, "recordbox")).show(ctx, |ui| {
+            centre(kit::dialog(ctx, "SOLUNA")).show(ctx, |ui| {
                 kit::apply_style(ui);
                 ui.set_max_width(520.0);
                 kit::message(ui, "Press the [Render audio files] button to add the edited track to the library.");
@@ -1408,7 +1408,7 @@ fn modals(app: &mut App, ctx: &egui::Context) {
         }
         Modal::ConfirmStop => {
             let mut hit = None;
-            centre(kit::dialog(ctx, "recordbox")).show(ctx, |ui| {
+            centre(kit::dialog(ctx, "SOLUNA")).show(ctx, |ui| {
                 kit::apply_style(ui);
                 kit::message(ui, "Are you sure you want to stop playing and switch to EDIT mode?");
                 hit = dialog_buttons(app, ui, &["OK", "Cancel"]);

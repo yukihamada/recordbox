@@ -489,9 +489,9 @@ pub fn footer(app: &mut App, ui: &mut Ui) {
         p.with_clip_rect(mid).text(mid.left_center(), Align2::LEFT_CENTER, "Reading the AlphaTheta Rekordbox library…", rb(11.5), TEXT.c());
     } else if mid.width() > 0.0 {
         let path = app.db.active_library_path();
-        p.with_clip_rect(mid).text(mid.left_center(), Align2::LEFT_CENTER, "Active recordbox library", rb(11.5), DIM.c());
+        p.with_clip_rect(mid).text(mid.left_center(), Align2::LEFT_CENTER, "Active SOLUNA library", rb(11.5), DIM.c());
         if app.prefs.tooltips {
-            ui.interact(mid, ui.id().with("active_library_path"), Sense::hover()).on_hover_text(format!("Active recordbox collection\n{path}\nUse the sync arrows to review the AlphaTheta source."));
+            ui.interact(mid, ui.id().with("active_library_path"), Sense::hover()).on_hover_text(format!("Active SOLUNA collection\n{path}\nUse the sync arrows to review the AlphaTheta source."));
         }
     }
 }

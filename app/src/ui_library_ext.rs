@@ -2107,7 +2107,7 @@ pub fn info_panel(app: &mut App, ui: &mut Ui, r: Rect) {
                     }
                 });
                 ui.add_space(4.0);
-                ui.label(RichText::new("Artwork is kept in the recordbox library; the music files are not changed.").size(10.5).color(DIM));
+                ui.label(RichText::new("Artwork is kept in the SOLUNA library; the music files are not changed.").size(10.5).color(DIM));
             }
         }
     });

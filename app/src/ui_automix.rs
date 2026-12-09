@@ -456,7 +456,7 @@ pub fn windows(app: &mut App, ctx: &egui::Context) {
     if let Some(text) = app.mixx.automix.alert.clone() {
         let mut ok = false;
         let mut rects = vec![];
-        kit::dialog(ctx, "recordbox").id(egui::Id::new("automix_alert")).resizable(true).scroll([true, true]).anchor(center, vec2(0.0, 0.0)).show(ctx, |ui| {
+        kit::dialog(ctx, "SOLUNA").id(egui::Id::new("automix_alert")).resizable(true).scroll([true, true]).anchor(center, vec2(0.0, 0.0)).show(ctx, |ui| {
             kit::apply_style(ui);
             ui.set_width(380.0);
             kit::message(ui, &text);

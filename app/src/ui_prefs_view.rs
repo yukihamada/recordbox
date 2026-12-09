@@ -32,7 +32,7 @@ fn display_type(app: &mut App, ui: &mut Ui, mode: Mode) {
     let perf = mode == Mode::Performance;
     item(ui, "ViewLanguage", 98.0, |it| {
         it.title("Language");
-        it.hint("recordbox is in English.");
+        it.hint("SOLUNA is in English.");
         it.combo(52.0, 56.0, 520.0, "English", |ui| {
             let _ = ui.selectable_label(true, "English");
         });
@@ -77,8 +77,8 @@ fn display_type(app: &mut App, ui: &mut Ui, mode: Mode) {
             it.sep(340.0);
             it.child(20.0, 356.0, |it| {
                 it.sub(32.0, 0.0, "Coloring of played tracks ");
-                // (LINK EXPORT and the play history colouring are not part of recordbox.)
-                let why = "recordbox has no LINK EXPORT, so no tracks are coloured as played.";
+                // (LINK EXPORT and the play history colouring are not part of SOLUNA.)
+                let why = "SOLUNA has no LINK EXPORT, so no tracks are coloured as played.";
                 it.hint(why);
                 let mut off = false;
                 refused |= it.pill(64.0, 34.0, &mut off, "Reset color when exiting rekordbox");
@@ -88,7 +88,7 @@ fn display_type(app: &mut App, ui: &mut Ui, mode: Mode) {
         }
     });
     if refused {
-        app.toast("recordbox has no LINK EXPORT, so no tracks are coloured as played.");
+        app.toast("SOLUNA has no LINK EXPORT, so no tracks are coloured as played.");
     }
     if perf {
         item(ui, "ViewDeckInfo", 106.0, |it| {
@@ -170,7 +170,7 @@ fn display_type(app: &mut App, ui: &mut Ui, mode: Mode) {
         let current = saved(&data);
         item(ui, "ViewGraphics", 118.0, |it| {
             it.title("Graphics");
-            it.hint("Takes effect at the next start. Direct3D 12 avoids the memory growth of NVIDIA's OpenGL driver during playback. If Direct3D 12 cannot draw, recordbox starts with OpenGL again.");
+            it.hint("Takes effect at the next start. Direct3D 12 avoids the memory growth of NVIDIA's OpenGL driver during playback. If Direct3D 12 cannot draw, SOLUNA starts with OpenGL again.");
             if it.radio(52.0, 56.0, current == Renderer::OpenGl, "OpenGL") && current != Renderer::OpenGl {
                 save(&data, Renderer::OpenGl);
             }
@@ -394,7 +394,7 @@ fn color(app: &mut App, ui: &mut Ui, mode: Mode) {
     });
     item(ui, "ViewHotCueColor", 98.0, |it| {
         it.title("HOT CUE color");
-        it.hint(format!("recordbox gives new hot cues the COLORFUL colours. {STORED}"));
+        it.hint(format!("SOLUNA gives new hot cues the COLORFUL colours. {STORED}"));
         let mut sel = (app.prefs.rb.hot_cue_color.clamp(1, 4) - 1) as usize;
         if it.choice(52.0, 56.0, 520.0, &mut sel, &["CDJ", "COLD1", "COLD2", "COLORFUL"]) {
             app.prefs.rb.hot_cue_color = sel as u8 + 1;
@@ -494,19 +494,19 @@ pub fn audio_io(app: &mut App, ui: &mut Ui, mode: Mode, chans: u16, dev: &str) -
             it.title("Mixer Mode");
             let p = &mut app.prefs.rb;
             it.radio(52.0, 56.0, !p.mixer_external, "Internal");
-            // (External hands every deck to its own output of a DJ mixer; recordbox mixes
+            // (External hands every deck to its own output of a DJ mixer; SOLUNA mixes
             // the decks itself.)
             it.en = false;
-            it.hint("recordbox mixes the decks itself; it has no external mixer mode.");
+            it.hint("SOLUNA mixes the decks itself; it has no external mixer mode.");
             it.radio(52.0, 82.0, p.mixer_external, "External");
         });
     }
     // Input channels: Setting Utility and Input Record, and the four deck inputs in
-    // Performance mode. recordbox records its own master output and has no audio inputs.
-    let why = "recordbox has no audio inputs: it records its own master output.";
+    // Performance mode. SOLUNA records its own master output and has no audio inputs.
+    let why = "SOLUNA has no audio inputs: it records its own master output.";
     item(ui, if perf { "AudioInputChannel2" } else { "AudioInputChannel3" }, if perf { 666.0 } else { 202.0 }, |it| {
         it.title("Input channels");
-        it.hint("rekordbox opens the connected device's setting utility here; recordbox has none to open.");
+        it.hint("rekordbox opens the connected device's setting utility here; SOLUNA has none to open.");
         it.en = false;
         it.button(61.0, 56.0, 524.0, 22.0, "Setting Utility");
         it.en = true;
